@@ -1,25 +1,37 @@
 import type { Pizza } from "@/data/pizzas";
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";
-import Button from "./button";
+import type { CartPizza } from "./cart-button";
+// import Button from "./button";
+//
 
 type PizzaType = "slim" | "thick";
-type CmType = "25" | "30" | "40";
-type PizzaCardProps = {
-  item: Pizza;
-  onAddToCart: (price: number) => void;
-};
+type CmType = 25 | 30 | 40;
+// type PizzaCardProps = {
+//   item: Pizza;
+//   onAddToCart: (price: number) => void;
+// };
 
 const pizzaTypeArr: PizzaType[] = ["slim", "thick"];
-const cmTypeArr: CmType[] = ["25", "30", "40"];
+const cmTypeArr: CmType[] = [25, 30, 40];
 
+type PizzaCardProps = {
+  item: Pizza;
+  cartItems: CartPizza[];
+  addToCart: (item: CartPizza) => void;
+  removeFromCart: (item: CartPizza) => void;
+};
 
-export default function PizzaCard({ item }: { item: Pizza }) {
+export default function PizzaCard({
+  item,
+  cartItems,
+  addToCart,
+  // removeFromCart,
+}: PizzaCardProps) {
   const [activePizzaType, setActivePizzaType] = useState<PizzaType>("thick");
-  const [activeCmType, setActiveCmType] = useState<CmType>("25");
-  const [pizzaPrice, setPrice] = useState(0);
-  const [count, setCount] = useState(0);
-  const price = (activeCmType === "25" ? item.price_a : activeCmType === "40" ? item.price_c : item.price_b);
+  const [activeCmType, setActiveCmType] = useState<CmType>(25);
+
+  const count = cartItems.filter((cartItem) => cartItem.id === item.id).length;
 
   return (
     <div className="flex flex-col items-center justify-center gap-2">
@@ -31,7 +43,10 @@ export default function PizzaCard({ item }: { item: Pizza }) {
             <a
               key={el}
               onClick={() => setActivePizzaType(el)}
-              className={twMerge("px-5 cursor-pointer", activePizzaType === el && "bg-white rounded-lg")}
+              className={twMerge(
+                "px-5 cursor-pointer",
+                activePizzaType === el && "bg-white rounded-lg"
+              )}
             >
               {el}
             </a>
@@ -42,7 +57,10 @@ export default function PizzaCard({ item }: { item: Pizza }) {
             <a
               key={el}
               onClick={() => setActiveCmType(el)}
-              className={twMerge("px-2 cursor-pointer", activeCmType === el && "bg-white rounded-lg")}
+              className={twMerge(
+                "px-2 cursor-pointer",
+                activeCmType === el && "bg-white rounded-lg"
+              )}
             >
               {el}cm.
             </a>
@@ -50,20 +68,19 @@ export default function PizzaCard({ item }: { item: Pizza }) {
         </div>
       </div>
       <div className="flex flex-row items-center gap-16 justify-between text-sm">
-        <h1>от {price} $</h1>
+        <h1>от {item.sizes[activeCmType]} $</h1>
         <button
-          onClick={() => {
-            setCount((prevState) => prevState + 1)
-            setPrice((prevState) => prevState + price);
-          }}
+          onClick={() => addToCart({ id: item.id, size: activeCmType })}
           className={twMerge(
             "flex p-2 bg-orange-600 rounded-full items-center text-center text-white justify-center",
             count > 0 &&
-              "flex justify-between gap-3 bg-white border-[1px] border-orange-700 text-orange-700 rounded-full"
+              "flex justify-between gap-3 bg-white border border-orange-700 text-orange-700 rounded-full"
           )}
         >
-          <a>+ Добавить</a>
-          <a className="flex text-white bg-orange-600 px-2 text-center rounded-full">{count === 0 ? "" : count}</a>
+          <span>+ Добавить</span>
+          <span className="flex text-white bg-orange-600 px-2 text-center rounded-full">
+            {count === 0 ? "" : count}
+          </span>
         </button>
       </div>
     </div>

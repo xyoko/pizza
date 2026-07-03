@@ -1,16 +1,15 @@
-import Button from './button';
-import Logo from './Logo';
+import { CartButton, type CartPizza } from "./cart-button";
+import Logo from "./logo";
 
 type HeaderProps = {
-  cartCount: number;
-  cartTotal: number;
+  items: CartPizza[];
 };
 
-function Header({ cartCount, cartTotal }: HeaderProps) {
+function Header({ items }: HeaderProps) {
   return (
     <div className="aligh-center justify-between flex">
       <Logo />
-      <Button price={cartTotal} count={cartCount} />
+      <CartButton items={items} />
     </div>
   );
 }
