@@ -6,23 +6,8 @@ import PizzaCard from "@/components/pizza-card";
 import { rawPizzas } from "@/data/pizzas";
 import { useState } from "react";
 
-const filters = ["all", "meat", "vegan", "grill", "spicy", "closed"] as const;
-const filterRussian: Record<(typeof filters)[number], string> = {
-  all: "Все",
-  meat: "Мясные",
-  vegan: "Веган",
-  grill: "Гриль",
-  spicy: "Острое",
-  closed: "Закрытые",
-};
-const sorts = ["popularity", "price", "alphabet"] as const;
-const sortRussian: Record<(typeof sorts)[number], string> = {
-  popularity: "популярности",
-  price: "цене",
-  alphabet: "алфавиту",
-};
-
 export default function HomePage() {
+  const [basket, setBasket] = useState<{ id: number; count: number }[]>([]);
   const [showSortPopup, setShowSortPopup] = useState(false);
   const [filter, setFilter] = useState<(typeof filters)[number]>("all");
   const [sort, setSort] = useState<(typeof sorts)[number]>("popularity");
