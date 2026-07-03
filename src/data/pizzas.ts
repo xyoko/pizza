@@ -12,7 +12,9 @@ export type PizzaType = "meat" | "vegan" | "grill" | "spicy" | "closed";
 export type Pizza = {
   img: string;
   title: string;
-  price: number;
+  price_a: number;
+  price_b: number;
+  price_c: number;
   rating: number;
   type: PizzaType;
 };
@@ -21,56 +23,72 @@ export const rawPizzas: Pizza[] = [
   {
     img: pizza1,
     title: "CheeseBurger-pizza",
-    price: 395,
+    price_a: 395,
+    price_b: 495,
+    price_c: 595,
     rating: 4.8,
     type: "meat",
   },
   {
     img: pizza2,
     title: "Pineapple-pizza",
-    price: 320,
+    price_a: 320,
+    price_b: 420,
+    price_c: 520,
     rating: 4.2,
     type: "vegan",
   },
   {
     img: pizza3,
     title: "DeepDish-Chikago",
-    price: 460,
+    price_a: 460,
+    price_b: 560,
+    price_c: 660,
     rating: 4.7,
     type: "closed",
   },
   {
     img: pizza4,
     title: "Pizza",
-    price: 285,
+    price_a: 285,
+    price_b: 385,
+    price_c: 485,
     rating: 4.1,
     type: "grill",
   },
   {
     img: pizza5,
     title: "Peperony-pizza",
-    price: 410,
+    price_a: 410,
+    price_b: 510,
+    price_c: 610,
     rating: 4.9,
     type: "spicy",
   },
   {
     img: pizza6,
     title: "Sea-pizza",
-    price: 520,
+    price_a: 520,
+    price_b: 620,
+    price_c: 720,
     rating: 4.5,
     type: "vegan",
   },
   {
     img: pizza7,
     title: "Cheese-pizza",
-    price: 250,
+    price_a: 250,
+    price_b: 350,
+    price_c: 450,
     rating: 4.0,
     type: "vegan",
   },
   {
     img: pizza8,
     title: "Burger-pizza",
-    price: 440,
+    price_a: 440,
+    price_b: 540,
+    price_c: 640,
     rating: 4.6,
     type: "meat",
   },

@@ -1,4 +1,4 @@
-import Header from "@/components/header";
+import Header from "@/components/Header";
 import triangle from "@/img/pizza_header/Vector.svg";
 import { twMerge } from "tailwind-merge";
 
@@ -26,20 +26,26 @@ export default function HomePage() {
   const [showSortPopup, setShowSortPopup] = useState(false);
   const [filter, setFilter] = useState<(typeof filters)[number]>("all");
   const [sort, setSort] = useState<(typeof sorts)[number]>("popularity");
-
   const pizzas = [...rawPizzas]
     .filter((p) => (filter === "all" ? true : p.type === filter))
     .toSorted((p1, p2) => {
-      if (sort === "price") return p1.price - p2.price;
+      if (sort === "price") return p1.price_a - p2.price_b;
       if (sort === "alphabet") return p1.title.localeCompare(p2.title);
       return p2.rating - p1.rating;
     });
+  const [cartCount, setCartCount] = useState(0);
+  const [cartTotal, setCartTotal] = useState(0);
+
+  const handleAddToCart = (price: number) => {
+    setCartCount((prev) => prev + 1);
+    setCartTotal((prev) => prev + price);
+  };
 
   return (
     <>
       <div className="mx-auto min-w-0 flex flex-col px-6 py-8 gap-5">
         {/*header*/}
-        <Header />
+        <Header cartCount={cartCount} cartTotal={cartTotal} />
         <div className="bg-black/9 h-px"></div>
         <div className="flex flex-row justify-between items-center">
           <div className="flex flex-row gap-2">
@@ -57,11 +63,11 @@ export default function HomePage() {
             ))}
           </div>
           <div className="flex gap-2">
-            <img src={triangle}></img>
+            <img src={triangle} className={showSortPopup ? "rotate-180" : ""}></img>
             <div className="flex flex-col relative">
               <button
                 className="text-orange-700 underline decoration-dotted"
-                onClick={() => setShowSortPopup(!showSortPopup)}
+                onClick={() => setShowSortPopup(!showSortPopup) }
               >
                 {sortRussian[sort]}
               </button>

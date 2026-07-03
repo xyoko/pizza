@@ -1,18 +1,26 @@
 import type { Pizza } from "@/data/pizzas";
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";
+import Button from "./button";
 
 type PizzaType = "slim" | "thick";
 type CmType = "25" | "30" | "40";
+type PizzaCardProps = {
+  item: Pizza;
+  onAddToCart: (price: number) => void;
+};
 
 const pizzaTypeArr: PizzaType[] = ["slim", "thick"];
 const cmTypeArr: CmType[] = ["25", "30", "40"];
 
+
 export default function PizzaCard({ item }: { item: Pizza }) {
   const [activePizzaType, setActivePizzaType] = useState<PizzaType>("thick");
   const [activeCmType, setActiveCmType] = useState<CmType>("25");
+  const [pizzaPrice, setPrice] = useState(0);
+  const [count, setCount] = useState(0);
+  const price = (activeCmType === "25" ? item.price_a : activeCmType === "40" ? item.price_c : item.price_b);
 
-  const [count, setCout] = useState(0);
   return (
     <div className="flex flex-col items-center justify-center gap-2">
       <img src={item.img} />
@@ -42,10 +50,11 @@ export default function PizzaCard({ item }: { item: Pizza }) {
         </div>
       </div>
       <div className="flex flex-row items-center gap-16 justify-between text-sm">
-        <h1>от {item.price} $</h1>
+        <h1>от {price} $</h1>
         <button
           onClick={() => {
-            setCout((prevState) => prevState + 1);
+            setCount((prevState) => prevState + 1)
+            setPrice((prevState) => prevState + price);
           }}
           className={twMerge(
             "flex p-2 bg-orange-600 rounded-full items-center text-center text-white justify-center",
