@@ -8,6 +8,22 @@ import { useState } from "react";
 import { filters, sorts } from "@/lib/constants";
 import type { CartPizza } from "../cart-button";
 
+const filters = ["all", "meat", "vegan", "grill", "spicy", "closed"] as const;
+const filterRussian: Record<(typeof filters)[number], string> = {
+  all: "Все",
+  meat: "Мясные",
+  vegan: "Веган",
+  grill: "Гриль",
+  spicy: "Острое",
+  closed: "Закрытые",
+};
+const sorts = ["popularity", "price", "alphabet"] as const;
+const sortRussian: Record<(typeof sorts)[number], string> = {
+  popularity: "популярности",
+  price: "цене",
+  alphabet: "алфавиту",
+};
+
 export default function HomePage() {
   const [showSortPopup, setShowSortPopup] = useState(false);
   const [filter, setFilter] =
