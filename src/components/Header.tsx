@@ -1,16 +1,16 @@
-import { CartButton, type CartPizza } from "./cart-button";
-import Logo from "./logo";
+import { CartButton } from "./cart-button";
+import Logo from "./Logo";
+import { useCart } from "@/context/cart-context";
 
-type HeaderProps = {
-  items: CartPizza[];
-};
+function Header() {
+  const { cartItems } = useCart();
 
-function Header({ items }: HeaderProps) {
   return (
     <div className="aligh-center justify-between flex">
       <Logo />
-      <CartButton items={items} />
+      <CartButton items={cartItems} />
     </div>
   );
 }
+
 export default Header;
